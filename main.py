@@ -5,9 +5,9 @@ class Questions():
             "PUT IT TOGETHER",
             "KEEP GOING",
             "NEVER GIVE UP",
-            "GIVE ME A SHOUT"            
+            "GIVE ME A SHOUT"
         ]
-        
+
         self.tech_and_inventions_questions = [
             "SMARTPHONES",
             "COMPUTERS",
@@ -15,7 +15,7 @@ class Questions():
             "AI",
             "INNOVATIONS"
         ]
-        
+
         self.entertainment_questions = [
             "MOVIES",
             "MUSIC",
@@ -23,7 +23,7 @@ class Questions():
             "CELEBRITIES",
             "THEATER"
         ]
-        
+
         self.history_buff_questions = [
             "ANCIENT CIVILIZATIONS",
             "WORLD WARS",
@@ -31,7 +31,7 @@ class Questions():
             "HISTORICAL EVENTS",
             "CULTURAL HISTORY"
         ]
-        
+
         self.sports_and_games_questions = [
             "FOOTBALL",
             "BASKETBALL",
@@ -39,7 +39,7 @@ class Questions():
             "CRICKET",
             "OLYMPICS"
         ]
-        
+
         self.geography_questions = [
             "COUNTRIES",
             "CITIES",
@@ -47,7 +47,7 @@ class Questions():
             "MAPS",
             "NATURAL FEATURES"
         ]
-        
+
         self.transportation_questions = [
             "CARS",
             "TRAINS",
@@ -55,7 +55,7 @@ class Questions():
             "SHIPS",
             "PUBLIC TRANSPORT"
         ]
-        
+
         self.around_the_house_questions = [
             "KITCHEN",
             "LIVING ROOM",
@@ -63,7 +63,7 @@ class Questions():
             "BATHROOM",
             "GARDEN"
         ]
-        
+
         self.food_and_drink_questions = [
             "FRUITS",
             "VEGETABLES",
@@ -71,7 +71,7 @@ class Questions():
             "SNACKS",
             "BEVERAGES"
         ]
-        
+
         self.plants_and_animals_questions = [
             "PLANTS",
             "ANIMALS",
@@ -79,7 +79,7 @@ class Questions():
             "BIRDS",
             "MARINE LIFE"
         ]
-        
+
         self.family_questions = [
             "PARENTS",
             "SIBLINGS",
@@ -87,7 +87,7 @@ class Questions():
             "RELATIVES",
             "FAMILY EVENTS"
         ]
-        
+
         self.fun_and_games_questions = [
             "TRIVIA",
             "PUZZLES",
@@ -95,7 +95,7 @@ class Questions():
             "VIDEO GAMES",
             "OUTDOOR GAMES"
         ]
-        
+
         self.question_types = {
             "everyday": self.everyday_questions,
             "tech and inventions": self.tech_and_inventions_questions,
@@ -115,9 +115,9 @@ def main():
     question_type_known = False
     q = Questions()
     while not question_type_known:
-        question_type = input("Enter question type: ").lower().strip()
         for question_category in q.question_types:
             print(question_category.title())
+        question_type = input("Enter question type: ").lower().strip()
         if question_type in q.question_types:
             question_type_known = True
             for question in q.question_types[question_type]:
