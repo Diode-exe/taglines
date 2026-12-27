@@ -381,12 +381,15 @@ class GUI:
         self.current_question_index = 0
 
     def start(self):
+        self.current_question_index = 0
         question_type = self.question_type_var.get()
         if question_type in self.questions.question_types:
             # for question in self.questions.question_types[question_type]:
             #     print(question)
             self.current_questions = self.questions.question_types[question_type]
             random.shuffle(self.current_questions)
+            if self.current_questions:
+                self.question_label.config(text=self.current_questions[self.current_question_index])
 
     def team_1_score(self):
         self.team_1_score_value += 1
