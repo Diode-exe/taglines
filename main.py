@@ -1,3 +1,6 @@
+import tkinter as tk
+import random
+
 class Questions():
     def __init__(self):
         self.everyday_questions = [
@@ -331,19 +334,37 @@ class Questions():
             "science and space": self.science_and_space_questions
         }
 
+class GUI:
+    def __init__(self):
+        self.root = tk.Tk()
+        self.root.title("Taglines")
+
+        self.questions = Questions()
+
+        self.select_label = tk.Label(self.root, text="Select a question type:")
+        self.select_label.pack()
+
+        self.question_type_var = tk.StringVar(self.root)
+        self.question_type_menu = tk.OptionMenu(self.root, self.question_type_var, *self.questions.question_types.keys())
+        self.question_type_menu.pack()
+
 def main():
-    question_type_known = False
-    q = Questions()
-    while not question_type_known:
-        for question_category in q.question_types:
-            print(question_category.title())
-        question_type = input("Enter question type: ").lower().strip()
-        if question_type in q.question_types:
-            question_type_known = True
-            for question in q.question_types[question_type]:
-                print(question)
-        else:
-            print("Invalid question type.")
+    # question_type_known = False
+
+    # q = Questions()
+    gui = GUI()
+    gui.root.mainloop()
+
+    # while not question_type_known:
+    #     for question_category in q.question_types:
+    #         print(question_category.title())
+    #     question_type = input("Enter question type: ").lower().strip()
+    #     if question_type in q.question_types:
+    #         question_type_known = True
+    #     else:
+    #         print("Invalid question type.")
+    # for question in q.question_types[question_type]:
+    #     print(question)
 
 
 if __name__ == "__main__":
