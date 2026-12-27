@@ -1,4 +1,5 @@
 import tkinter as tk
+from tkinter import messagebox
 import random
 
 class Questions():
@@ -336,6 +337,11 @@ class Questions():
 
 class GUI:
     def __init__(self):
+        self.team_1_score_value = 0
+        self.team_2_score_value = 0
+        self.current_questions = []
+        self.current_question_index = 0
+
         self.root = tk.Tk()
         self.root.title("Taglines")
 
@@ -375,13 +381,13 @@ class GUI:
         self.next_button = tk.Button(self.root, text="Next Question", command=self.next_question)
         self.next_button.pack()
 
+    def start(self):
+        self.current_question_index = 0
         self.team_1_score_value = 0
         self.team_2_score_value = 0
         self.current_questions = []
-        self.current_question_index = 0
-
-    def start(self):
-        self.current_question_index = 0
+        self.team_1_label.config(text="Team 1 Score: 0")
+        self.team_2_label.config(text="Team 2 Score: 0")
         question_type = self.question_type_var.get()
         if question_type in self.questions.question_types:
             # for question in self.questions.question_types[question_type]:
@@ -394,10 +400,20 @@ class GUI:
     def team_1_score(self):
         self.team_1_score_value += 1
         self.team_1_label.config(text=f"Team 1 Score: {self.team_1_score_value}")
+        if self.team_1_score_value >= 7:
+            self.team_1_button.config(state=tk.DISABLED)
+            self.team_2_button.config(state=tk.DISABLED)
+            self.next_button.config(state=tk.DISABLED)
+            messagebox.showinfo("Game Over", "Team 1 Wins!")
 
     def team_2_score(self):
         self.team_2_score_value += 1
         self.team_2_label.config(text=f"Team 2 Score: {self.team_2_score_value}")
+        if self.team_2_score_value >= 7:
+            self.team_1_button.config(state=tk.DISABLED)
+            self.team_2_button.config(state=tk.DISABLED)
+            self.next_button.config(state=tk.DISABLED)
+            messagebox.showinfo("Game Over", "Team 2 Wins!")
 
     def next_question(self):
         if self.current_questions and self.current_question_index < len(self.current_questions):
