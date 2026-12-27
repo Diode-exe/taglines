@@ -347,13 +347,13 @@ class GUI:
         self.question_type_var = tk.StringVar(self.root)
         self.question_type_menu = tk.OptionMenu(self.root, self.question_type_var, *self.questions.question_types.keys())
         self.question_type_menu.pack()
-        
+
         self.team_scores_frame = tk.Frame(self.root)
         self.team_scores_frame.pack()
 
         self.team_buttons_frame = tk.Frame(self.root)
         self.team_buttons_frame.pack()
-        
+
         self.team_1_label = tk.Label(self.team_scores_frame, text="Team 1 Score: 0")
         self.team_1_label.pack(side=tk.LEFT)
 
