@@ -348,6 +348,12 @@ class GUI:
         self.question_type_menu = tk.OptionMenu(self.root, self.question_type_var, *self.questions.question_types.keys())
         self.question_type_menu.pack()
 
+        self.start_button = tk.Button(self.root, text="Start", command=self.start)
+        self.start_button.pack()
+
+        self.question_label = tk.Label(self.root, text="")
+        self.question_label.pack()
+
         self.team_scores_frame = tk.Frame(self.root)
         self.team_scores_frame.pack()
 
@@ -366,16 +372,21 @@ class GUI:
         self.team_2_button = tk.Button(self.team_buttons_frame, text="Team 2 +1", command=self.team_2_score)
         self.team_2_button.pack(side=tk.RIGHT)
 
-        self.start_button = tk.Button(self.root, text="Start", command=self.start)
-        self.start_button.pack()
+        self.next_button = tk.Button(self.root, text="Next Question", command=self.next_question)
+        self.next_button.pack()
+
         self.team_1_score_value = 0
         self.team_2_score_value = 0
+        self.current_questions = []
+        self.current_question_index = 0
 
     def start(self):
         question_type = self.question_type_var.get()
         if question_type in self.questions.question_types:
-            for question in self.questions.question_types[question_type]:
-                print(question)
+            # for question in self.questions.question_types[question_type]:
+            #     print(question)
+            self.current_questions = self.questions.question_types[question_type]
+            random.shuffle(self.current_questions)
 
     def team_1_score(self):
         self.team_1_score_value += 1
@@ -384,6 +395,13 @@ class GUI:
     def team_2_score(self):
         self.team_2_score_value += 1
         self.team_2_label.config(text=f"Team 2 Score: {self.team_2_score_value}")
+
+    def next_question(self):
+        if self.current_questions and self.current_question_index < len(self.current_questions):
+            question = self.current_questions[self.current_question_index]
+            self.current_question_index += 1
+            # print(question)
+            self.question_label.config(text=question)
 
 def main():
     # question_type_known = False
