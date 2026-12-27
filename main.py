@@ -348,14 +348,42 @@ class GUI:
         self.question_type_menu = tk.OptionMenu(self.root, self.question_type_var, *self.questions.question_types.keys())
         self.question_type_menu.pack()
         
+        self.team_scores_frame = tk.Frame(self.root)
+        self.team_scores_frame.pack()
+
+        self.team_buttons_frame = tk.Frame(self.root)
+        self.team_buttons_frame.pack()
+        
+        self.team_1_label = tk.Label(self.team_scores_frame, text="Team 1 Score: 0")
+        self.team_1_label.pack(side=tk.LEFT)
+
+        self.team_1_button = tk.Button(self.team_buttons_frame, text="Team 1 +1", command=self.team_1_score)
+        self.team_1_button.pack(side=tk.LEFT)
+
+        self.team_2_label = tk.Label(self.team_scores_frame, text="Team 2 Score: 0")
+        self.team_2_label.pack(side=tk.RIGHT)
+
+        self.team_2_button = tk.Button(self.team_buttons_frame, text="Team 2 +1", command=self.team_2_score)
+        self.team_2_button.pack(side=tk.RIGHT)
+
         self.start_button = tk.Button(self.root, text="Start", command=self.start)
         self.start_button.pack()
+        self.team_1_score_value = 0
+        self.team_2_score_value = 0
 
     def start(self):
         question_type = self.question_type_var.get()
         if question_type in self.questions.question_types:
             for question in self.questions.question_types[question_type]:
                 print(question)
+
+    def team_1_score(self):
+        self.team_1_score_value += 1
+        self.team_1_label.config(text=f"Team 1 Score: {self.team_1_score_value}")
+
+    def team_2_score(self):
+        self.team_2_score_value += 1
+        self.team_2_label.config(text=f"Team 2 Score: {self.team_2_score_value}")
 
 def main():
     # question_type_known = False
