@@ -1,6 +1,7 @@
 import tkinter as tk
 from tkinter import messagebox
 import random
+import time
 
 class Questions():
     def __init__(self):
@@ -341,6 +342,7 @@ class GUI:
         self.team_2_score_value = 0
         self.current_questions = []
         self.current_question_index = 0
+        self.timer_id = None # Store the ID of the timer for cancellation
 
         self.root = tk.Tk()
         self.root.title("Taglines")
@@ -359,6 +361,9 @@ class GUI:
 
         self.question_label = tk.Label(self.root, text="")
         self.question_label.pack()
+
+        self.timer_label = tk.Label(self.root, text="Time Left: 60")
+        self.timer_label.pack()
 
         self.team_scores_frame = tk.Frame(self.root)
         self.team_scores_frame.pack()
@@ -396,6 +401,7 @@ class GUI:
             random.shuffle(self.current_questions)
             if self.current_questions:
                 self.question_label.config(text=self.current_questions[self.current_question_index])
+                self.start_timer()
 
     def team_1_score(self):
         self.team_1_score_value += 1
@@ -404,6 +410,7 @@ class GUI:
             self.team_1_button.config(state=tk.DISABLED)
             self.team_2_button.config(state=tk.DISABLED)
             self.next_button.config(state=tk.DISABLED)
+            self.cancel_timer()
             messagebox.showinfo("Game Over", "Team 1 Wins!")
 
     def team_2_score(self):
@@ -413,6 +420,8 @@ class GUI:
             self.team_1_button.config(state=tk.DISABLED)
             self.team_2_button.config(state=tk.DISABLED)
             self.next_button.config(state=tk.DISABLED)
+            self.timer_label.config(text="Time Left: 0")
+            self.cancel_timer()
             messagebox.showinfo("Game Over", "Team 2 Wins!")
 
     def next_question(self):
@@ -421,6 +430,26 @@ class GUI:
             self.current_question_index += 1
             # print(question)
             self.question_label.config(text=question)
+
+    def start_timer(self):
+        self.time_left = 60  # 60 seconds for each question
+        self.timer_id = None
+        self.update_timer()
+
+    def update_timer(self):
+        if self.time_left > 0:
+            self.time_left -= 1
+            self.timer_label.config(text=f"Time Left: {self.time_left}")
+            self.timer_id = self.root.after(1000, self.update_timer)
+        else:
+            messagebox.showinfo("Time's Up", "Time's up for this question!")
+            self.next_question()
+
+    def cancel_timer(self):
+        if self.timer_id is not None:
+            self.root.after_cancel(self.timer_id)
+            self.timer_id = None
+            self.timer_label.config(text="Time Left: 0")
 
 def main():
     # question_type_known = False
