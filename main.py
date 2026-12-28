@@ -393,6 +393,9 @@ class GUI:
         self.current_questions = []
         self.team_1_label.config(text="Team 1 Score: 0")
         self.team_2_label.config(text="Team 2 Score: 0")
+        self.team_1_button.config(state=tk.NORMAL)
+        self.team_2_button.config(state=tk.NORMAL)
+        self.next_button.config(state=tk.NORMAL)
         question_type = self.question_type_var.get()
         if question_type in self.questions.question_types:
             # for question in self.questions.question_types[question_type]:
