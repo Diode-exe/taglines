@@ -343,6 +343,7 @@ class GUI:
         self.current_questions = []
         self.current_question_index = 0
         self.timer_id = None # Store the ID of the timer for cancellation
+        self.time_left = 0
 
         self.root = tk.Tk()
         self.root.title("Taglines")
@@ -428,6 +429,8 @@ class GUI:
             messagebox.showinfo("Game Over", "Team 2 Wins!")
 
     def next_question(self):
+        if not self.timer_id:
+            self.start_timer() # start the timer if it's not already running
         if self.current_questions and self.current_question_index < len(self.current_questions):
             question = self.current_questions[self.current_question_index]
             self.current_question_index += 1
@@ -446,7 +449,8 @@ class GUI:
             self.timer_id = self.root.after(1000, self.update_timer)
         else:
             messagebox.showinfo("Time's Up", "Time's up for this question!")
-            self.next_question()
+            # we just want to sit here until the user clicks next or the game ends
+            self.cancel_timer()
 
     def cancel_timer(self):
         if self.timer_id is not None:
