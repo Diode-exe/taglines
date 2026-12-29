@@ -343,7 +343,7 @@ class GUI:
         self.current_question_index = 0
         self.timer_id = None # Store the ID of the timer for cancellation
         self.time_left = 0
-        
+
         self.which_team_holds = 1 # we don't really use this, but it's good to keep track of anyways
 
         self.root = tk.Tk()
