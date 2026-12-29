@@ -468,23 +468,8 @@ class GUI:
             self.timer_label.config(text="Time Left: 0")
 
 def main():
-    # question_type_known = False
-
-    # q = Questions()
     gui = GUI()
     gui.root.mainloop()
-
-    # while not question_type_known:
-    #     for question_category in q.question_types:
-    #         print(question_category.title())
-    #     question_type = input("Enter question type: ").lower().strip()
-    #     if question_type in q.question_types:
-    #         question_type_known = True
-    #     else:
-    #         print("Invalid question type.")
-    # for question in q.question_types[question_type]:
-    #     print(question)
-
 
 if __name__ == "__main__":
     main()
