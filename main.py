@@ -389,6 +389,8 @@ class GUI:
         self.next_button.pack()
 
     def start(self):
+        """Start the game
+        """
         self.current_question_index = 0
         self.team_1_score_value = 0
         self.team_2_score_value = 0
@@ -413,6 +415,8 @@ class GUI:
                 self.next_question() # automatically move to the next question after starting the game
 
     def team_1_score(self):
+        """Increment team 1 score
+        """
         self.team_1_score_value += 1
         self.team_1_label.config(text=f"Team 1 Score: {self.team_1_score_value}")
         if self.team_1_score_value >= 7:
@@ -423,6 +427,8 @@ class GUI:
             messagebox.showinfo("Game Over", "Team 1 Wins!")
 
     def team_2_score(self):
+        """Increment team 2 score
+        """
         self.team_2_score_value += 1
         self.team_2_label.config(text=f"Team 2 Score: {self.team_2_score_value}")
         if self.team_2_score_value >= 7:
@@ -434,6 +440,8 @@ class GUI:
             messagebox.showinfo("Game Over", "Team 2 Wins!")
 
     def next_question(self):
+        """Move to the next question and update which team holds it
+        """
         if not self.timer_id:
             self.start_timer() # start the timer if it's not already running
         if self.current_questions and self.current_question_index < len(self.current_questions):
@@ -447,11 +455,15 @@ class GUI:
             self.question_label.config(text=question)
 
     def start_timer(self):
+        """Start the countdown timer for the current question
+        """
         self.time_left = 60  # 60 seconds for each question
         self.timer_id = None
         self.update_timer()
 
     def update_timer(self):
+        """Update the countdown timer every second
+        """
         if self.time_left > 0:
             self.time_left -= 1
             self.timer_label.config(text=f"Time Left: {self.time_left}")
@@ -462,6 +474,8 @@ class GUI:
             self.cancel_timer()
 
     def cancel_timer(self):
+        """Cancel the countdown timer for the current question
+        """
         if self.timer_id is not None:
             self.root.after_cancel(self.timer_id)
             self.timer_id = None
