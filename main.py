@@ -1,8 +1,12 @@
+"""Main module for the taglines game."""
+
 import tkinter as tk
 from tkinter import messagebox
 import random
 
 class Questions():
+    """Class to hold different categories of questions for the taglines game.
+    """
     def __init__(self):
         self.everyday_questions = [
             "EXAMS",
@@ -336,6 +340,7 @@ class Questions():
         }
 
 class GUI:
+    """Class to handle the graphical user interface for the taglines game."""
     def __init__(self):
         self.team_1_score_value = 0
         self.team_2_score_value = 0
@@ -355,7 +360,8 @@ class GUI:
         self.select_label.pack()
 
         self.question_type_var = tk.StringVar(self.root)
-        self.question_type_menu = tk.OptionMenu(self.root, self.question_type_var, *self.questions.question_types.keys())
+        self.question_type_menu = tk.OptionMenu(self.root, self.question_type_var,
+                                                *self.questions.question_types.keys())
         self.question_type_menu.pack()
 
         self.start_button = tk.Button(self.root, text="Start", command=self.start)
@@ -376,13 +382,17 @@ class GUI:
         self.team_1_label = tk.Label(self.team_scores_frame, text="Team 1 Score: 0")
         self.team_1_label.pack(side=tk.LEFT)
 
-        self.team_1_button = tk.Button(self.team_buttons_frame, text="Team 1 +1", command=self.team_1_score)
+        self.team_1_button = tk.Button(self.team_buttons_frame,
+                                       text="Team 1 +1", command=self.team_1_score)
+
         self.team_1_button.pack(side=tk.LEFT)
 
         self.team_2_label = tk.Label(self.team_scores_frame, text="Team 2 Score: 0")
         self.team_2_label.pack(side=tk.RIGHT)
 
-        self.team_2_button = tk.Button(self.team_buttons_frame, text="Team 2 +1", command=self.team_2_score)
+        self.team_2_button = tk.Button(self.team_buttons_frame,
+                                       text="Team 2 +1", command=self.team_2_score)
+
         self.team_2_button.pack(side=tk.RIGHT)
 
         self.next_button = tk.Button(self.root, text="Next Question", command=self.next_question)
@@ -400,7 +410,7 @@ class GUI:
         self.team_1_button.config(state=tk.NORMAL)
         self.team_2_button.config(state=tk.NORMAL)
         self.next_button.config(state=tk.NORMAL)
-        self.which_team_holds = 1 # initialize which team holds the question at the start of the game
+        self.which_team_holds = 1 # which team holds the game
         question_type = self.question_type_var.get()
         if self.timer_id:
             self.cancel_timer()
@@ -412,7 +422,7 @@ class GUI:
             if self.current_questions:
                 self.question_label.config(text=self.current_questions[self.current_question_index])
                 self.start_timer()
-                self.next_question() # automatically move to the next question after starting the game
+                self.next_question() # move to the next question after starting the game
 
     def team_1_score(self):
         """Increment team 1 score
@@ -482,6 +492,8 @@ class GUI:
             self.timer_label.config(text="Time Left: 0")
 
 def main():
+    """Main function for taglines game
+    """
     gui = GUI()
     gui.root.mainloop()
 
