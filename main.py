@@ -1,7 +1,7 @@
 """Main module for the taglines game."""
 
 import tkinter as tk
-from tkinter import messagebox
+from tkinter import messagebox, font
 import random
 
 class Questions():
@@ -356,6 +356,13 @@ class GUI:
 
         self.questions = Questions()
 
+        self.fullscreen_var = tk.BooleanVar(self.root)
+        self.fullscreen_checkbox = tk.Checkbutton(self.root,
+                                                  text="Fullscreen", variable=self.fullscreen_var,
+                                                  command=self.toggle_fullscreen)
+
+        self.fullscreen_checkbox.pack()
+
         self.select_label = tk.Label(self.root, text="Select a question type:")
         self.select_label.pack()
 
@@ -490,6 +497,29 @@ class GUI:
             self.root.after_cancel(self.timer_id)
             self.timer_id = None
             self.timer_label.config(text="Time Left: 0")
+
+    def toggle_fullscreen(self):
+        """Toggle fullscreen mode for the game window
+        """
+        default_font_size = font.nametofont("TkDefaultFont")["size"]
+        quadruple_font_size = 4 * default_font_size
+        
+        if self.fullscreen_var.get():
+            self.root.attributes("-fullscreen", True)
+            self.select_label.config(font=("TkDefaultFont", quadruple_font_size))
+            self.question_label.config(font=("TkDefaultFont", quadruple_font_size))
+            self.team_1_button.config(font=("TkDefaultFont", quadruple_font_size))
+            self.team_2_button.config(font=("TkDefaultFont", quadruple_font_size))
+            self.timer_label.config(font=("TkDefaultFont", quadruple_font_size))
+            self.fullscreen_checkbox.config(font=("TkDefaultFont", quadruple_font_size))
+        else:
+            self.root.attributes("-fullscreen", False)
+            self.select_label.config(font=("TkDefaultFont", default_font_size))
+            self.question_label.config(font=("TkDefaultFont", default_font_size))
+            self.team_1_button.config(font=("TkDefaultFont", default_font_size))
+            self.team_2_button.config(font=("TkDefaultFont", default_font_size))
+            self.timer_label.config(font=("TkDefaultFont", default_font_size))
+            self.fullscreen_checkbox.config(font=("TkDefaultFont", default_font_size))
 
 def main():
     """Main function for taglines game
