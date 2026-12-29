@@ -354,6 +354,9 @@ class GUI:
         self.root = tk.Tk()
         self.root.title("Taglines")
 
+        self.default_font_size = font.nametofont("TkDefaultFont")["size"]
+        self.quadruple_font_size = 4 * self.default_font_size
+
         self.questions = Questions()
 
         self.fullscreen_var = tk.BooleanVar(self.root)
@@ -501,25 +504,23 @@ class GUI:
     def toggle_fullscreen(self):
         """Toggle fullscreen mode for the game window
         """
-        default_font_size = font.nametofont("TkDefaultFont")["size"]
-        quadruple_font_size = 4 * default_font_size
-        
+
         if self.fullscreen_var.get():
             self.root.attributes("-fullscreen", True)
-            self.select_label.config(font=("TkDefaultFont", quadruple_font_size))
-            self.question_label.config(font=("TkDefaultFont", quadruple_font_size))
-            self.team_1_button.config(font=("TkDefaultFont", quadruple_font_size))
-            self.team_2_button.config(font=("TkDefaultFont", quadruple_font_size))
-            self.timer_label.config(font=("TkDefaultFont", quadruple_font_size))
-            self.fullscreen_checkbox.config(font=("TkDefaultFont", quadruple_font_size))
+            # labels, buttons, etc
+            default_font = font.nametofont("TkDefaultFont")
+            default_font.configure(size=self.quadruple_font_size)
+
+            # text, entry widgets, etc
+            text_font = font.nametofont("TkTextFont")
+            text_font.configure(size=self.quadruple_font_size)
         else:
             self.root.attributes("-fullscreen", False)
-            self.select_label.config(font=("TkDefaultFont", default_font_size))
-            self.question_label.config(font=("TkDefaultFont", default_font_size))
-            self.team_1_button.config(font=("TkDefaultFont", default_font_size))
-            self.team_2_button.config(font=("TkDefaultFont", default_font_size))
-            self.timer_label.config(font=("TkDefaultFont", default_font_size))
-            self.fullscreen_checkbox.config(font=("TkDefaultFont", default_font_size))
+            default_font = font.nametofont("TkDefaultFont")
+            default_font.configure(size=self.default_font_size)
+
+            text_font = font.nametofont("TkTextFont")
+            text_font.configure(size=self.default_font_size)
 
 def main():
     """Main function for taglines game
