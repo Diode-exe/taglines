@@ -357,6 +357,9 @@ class GUI:
         self.default_font_size = font.nametofont("TkDefaultFont")["size"]
         self.quadruple_font_size = 4 * self.default_font_size
 
+        self.default_text_font_size = font.nametofont("TkTextFont")["size"]
+        self.quadruple_text_font_size = 4 * self.default_text_font_size
+
         self.questions = Questions()
 
         self.fullscreen_var = tk.BooleanVar(self.root)
@@ -513,14 +516,14 @@ class GUI:
 
             # text, entry widgets, etc
             text_font = font.nametofont("TkTextFont")
-            text_font.configure(size=self.quadruple_font_size)
+            text_font.configure(size=self.quadruple_text_font_size)
         else:
             self.root.attributes("-fullscreen", False)
             default_font = font.nametofont("TkDefaultFont")
             default_font.configure(size=self.default_font_size)
 
             text_font = font.nametofont("TkTextFont")
-            text_font.configure(size=self.default_font_size)
+            text_font.configure(size=self.default_text_font_size)
 
 def main():
     """Main function for taglines game
