@@ -398,6 +398,7 @@ class GUI:
         self.team_1_button.config(state=tk.NORMAL)
         self.team_2_button.config(state=tk.NORMAL)
         self.next_button.config(state=tk.NORMAL)
+        self.which_team_holds = 1 # initialize which team holds the question at the start of the game
         question_type = self.question_type_var.get()
         if question_type in self.questions.question_types:
             # for question in self.questions.question_types[question_type]:
@@ -407,6 +408,7 @@ class GUI:
             if self.current_questions:
                 self.question_label.config(text=self.current_questions[self.current_question_index])
                 self.start_timer()
+                self.next_question() # automatically move to the next question after starting the game
 
     def team_1_score(self):
         self.team_1_score_value += 1
@@ -436,11 +438,11 @@ class GUI:
             question = self.current_questions[self.current_question_index]
             self.current_question_index += 1
             # print(question)
+            if self.which_team_holds == 1:
+                self.which_team_holds = 2
+            else:
+                self.which_team_holds = 1
             self.question_label.config(text=question)
-        if self.which_team_holds == 1:
-            self.which_team_holds = 2
-        else:
-            self.which_team_holds = 1
 
     def start_timer(self):
         self.time_left = 60  # 60 seconds for each question
