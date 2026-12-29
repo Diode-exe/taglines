@@ -1,7 +1,6 @@
 import tkinter as tk
 from tkinter import messagebox
 import random
-import time
 
 class Questions():
     def __init__(self):
