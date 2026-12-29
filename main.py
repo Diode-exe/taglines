@@ -400,6 +400,8 @@ class GUI:
         self.next_button.config(state=tk.NORMAL)
         self.which_team_holds = 1 # initialize which team holds the question at the start of the game
         question_type = self.question_type_var.get()
+        if self.timer_id:
+            self.cancel_timer()
         if question_type in self.questions.question_types:
             # for question in self.questions.question_types[question_type]:
             #     print(question)
