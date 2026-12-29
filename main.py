@@ -411,6 +411,12 @@ class GUI:
         self.next_button = tk.Button(self.root, text="Next Question", command=self.next_question)
         self.next_button.pack()
 
+        self.root.bind("f", lambda event: self.toggle_fullscreen_var())
+        self.root.bind("<space>", lambda event: self.next_question())
+        self.root.bind("1", lambda event: self.team_1_score())
+        self.root.bind("2", lambda event: self.team_2_score())
+        self.root.bind("<Return>", lambda event: self.start())
+
     def start(self):
         """Start the game
         """
@@ -524,6 +530,12 @@ class GUI:
 
             text_font = font.nametofont("TkTextFont")
             text_font.configure(size=self.default_text_font_size)
+
+    def toggle_fullscreen_var(self):
+        """Toggle the fullscreen variable for the game window
+        """
+        self.fullscreen_var.set(not self.fullscreen_var.get())
+        self.toggle_fullscreen()
 
 def main():
     """Main function for taglines game
